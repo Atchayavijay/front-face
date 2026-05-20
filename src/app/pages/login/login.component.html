@@ -1,0 +1,36 @@
+<section class="page-card">
+  <h1>Log in</h1>
+  <p class="lead">Enter the same phone number and capture your face to verify.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label class="field">
+      <span>Phone number</span>
+      <input
+        type="tel"
+        formControlName="phoneNumber"
+        placeholder="+919876543210"
+        autocomplete="tel"
+      />
+      @if (form.controls.phoneNumber.touched && form.controls.phoneNumber.invalid) {
+        <small class="error">Use 10–15 digits, optional + at the start.</small>
+      }
+    </label>
+
+    <div class="field">
+      <span>Face photo</span>
+      <app-webcam-capture (captured)="onFaceCaptured($event)" />
+    </div>
+
+    @if (errorMessage()) {
+      <p class="banner error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" class="btn primary" [disabled]="loading()">
+      {{ loading() ? 'Verifying…' : 'Log in' }}
+    </button>
+  </form>
+
+  <p class="footer-link">
+    New user? <a routerLink="/register">Register</a>
+  </p>
+</section>

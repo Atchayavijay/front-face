@@ -1,0 +1,33 @@
+<div class="webcam">
+  @if (errorMessage()) {
+    <p class="error" role="alert">{{ errorMessage() }}</p>
+  }
+
+  <div class="preview-area">
+    @if (previewUrl(); as url) {
+      <img [src]="url" alt="Captured face preview" class="preview-img" />
+    } @else {
+      <video #video class="video" playsinline muted [class.hidden]="!isCameraOn()"></video>
+      @if (!isCameraOn()) {
+        <p class="hint">Click “Start camera”, then capture your face.</p>
+      }
+    }
+  </div>
+
+  <canvas #canvas class="hidden"></canvas>
+
+  <div class="actions">
+    @if (!previewUrl()) {
+      @if (!isCameraOn()) {
+        <button type="button" class="btn secondary" (click)="startCamera()">Start camera</button>
+      } @else {
+        <button type="button" class="btn primary" (click)="capturePhoto()">Capture face</button>
+        <button type="button" class="btn ghost" (click)="stopCamera()">Cancel</button>
+      }
+    } @else {
+      <button type="button" class="btn secondary" (click)="previewUrl.set(null); startCamera()">
+        Retake photo
+      </button>
+    }
+  </div>
+</div>

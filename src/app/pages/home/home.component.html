@@ -1,0 +1,22 @@
+<section class="page-card home">
+  <h1>Face + Phone Auth</h1>
+  <p class="lead">
+  Angular frontend for register and login with phone number and face capture.
+  </p>
+
+  @if (auth.isLoggedIn()) {
+    <p class="banner success">You are logged in.</p>
+    <button type="button" class="btn ghost" (click)="logout()">Log out</button>
+  } @else {
+    <div class="cta-row">
+      <a routerLink="/register" class="btn primary">Register</a>
+      <a routerLink="/login" class="btn secondary">Log in</a>
+    </div>
+  }
+
+  <ol class="steps">
+    <li>Register with phone + face photo.</li>
+    <li>Backend stores face data in PostgreSQL.</li>
+    <li>Log in with the same phone and a new face photo.</li>
+  </ol>
+</section>

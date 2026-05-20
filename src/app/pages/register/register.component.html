@@ -1,0 +1,39 @@
+<section class="page-card">
+  <h1>Register</h1>
+  <p class="lead">Enter your phone number and capture your face. Data is sent to the .NET API.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label class="field">
+      <span>Phone number</span>
+      <input
+        type="tel"
+        formControlName="phoneNumber"
+        placeholder="+919876543210"
+        autocomplete="tel"
+      />
+      @if (form.controls.phoneNumber.touched && form.controls.phoneNumber.invalid) {
+        <small class="error">Use 10–15 digits, optional + at the start.</small>
+      }
+    </label>
+
+    <div class="field">
+      <span>Face photo</span>
+      <app-webcam-capture (captured)="onFaceCaptured($event)" />
+    </div>
+
+    @if (errorMessage()) {
+      <p class="banner error" role="alert">{{ errorMessage() }}</p>
+    }
+    @if (successMessage()) {
+      <p class="banner success" role="status">{{ successMessage() }}</p>
+    }
+
+    <button type="submit" class="btn primary" [disabled]="loading()">
+      {{ loading() ? 'Registering…' : 'Register' }}
+    </button>
+  </form>
+
+  <p class="footer-link">
+    Already have an account? <a routerLink="/login">Log in</a>
+  </p>
+</section>
