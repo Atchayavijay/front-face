@@ -149,3 +149,12 @@ input[type='tel'] {
 .home .banner {
   margin-bottom: 1rem;
 }
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.success-hint {
+  color: var(--success);
+}

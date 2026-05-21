@@ -1,4 +1,5 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://localhost:7001/api',
+  // Dev: use http (port 5000). Use https only when backend HTTPS is running (e.g. 7001).
+  apiUrl: 'http://localhost:5000/api',
 };

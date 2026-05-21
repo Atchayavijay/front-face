@@ -31,12 +31,17 @@ export class WebcamCaptureComponent implements OnDestroy {
 
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+        video: {
+          facingMode: 'user',
+          width: { ideal: 1280, min: 640 },
+          height: { ideal: 720, min: 480 },
+        },
         audio: false,
       });
 
       const video = this.videoRef.nativeElement;
       video.srcObject = this.stream;
+      video.style.transform = 'scaleX(-1)';
       await video.play();
       this.isCameraOn.set(true);
     } catch {
@@ -68,7 +73,7 @@ export class WebcamCaptureComponent implements OnDestroy {
     }
 
     ctx.drawImage(video, 0, 0, width, height);
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
     this.previewUrl.set(dataUrl);
     this.captured.emit(dataUrl);
     this.stopCamera();

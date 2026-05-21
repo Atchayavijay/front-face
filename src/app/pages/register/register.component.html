@@ -1,6 +1,11 @@
 <section class="page-card">
   <h1>Register</h1>
-  <p class="lead">Enter your phone number and capture your face. Data is sent to the .NET API.</p>
+  <p class="lead">Enter your phone number and capture your face. The browser detects your face (good lighting, one person). Login compares this face with your photo at register.</p>
+  @if (modelsLoading()) {
+    <p class="hint">Loading face detection models… (first time ~10 sec)</p>
+  } @else if (!errorMessage()) {
+    <p class="hint success-hint">Face detection ready. Capture your photo.</p>
+  }
 
   <form [formGroup]="form" (ngSubmit)="submit()">
     <label class="field">
